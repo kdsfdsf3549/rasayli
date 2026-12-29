@@ -1,0 +1,53 @@
+name: Build IPA until a Mac is free
+
+# GitHub drops a job that no Mac took within 15 minutes. This starts "Build IPA" again when that happens, at most
+# 20 times, and stops as soon as a Mac takes the job. A build that fails for any other reason is not repeated.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  checks: read
+
+concurrency: retry
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      POLL: 60
+    steps:
+      - name: Ask for a Mac
+        run: |
+          latest() { gh api "repos/$REPO/actions/workflows/build.yml/runs?per_page=1" --jq '.workflow_runs[0].id // 0'; }
+          for attempt in $(seq 1 20); do
+            before=$(latest)
+            gh api -X POST "repos/$REPO/actions/workflows/build.yml/dispatches" -f ref=main > /dev/null
+            run=$before
+            for i in $(seq 1 20); do
+              sleep $((POLL / 6))
+              run=$(latest) || run=$before
+              [ "$run" != "$before" ] && break
+            done
+            [ "$run" != "$before" ] || { echo "::error::The build did not start"; exit 1; }
+            echo "Attempt $attempt: run $run"
+            while true; do
+              sleep "$POLL"
+              job=$(gh api "repos/$REPO/actions/runs/$run/jobs" --jq '.jobs[0] | "\(.id) \(.status) \(.runner_id // 0)"') || continue
+              read -r id status runner <<< "$job"
+              if [ "$status" = in_progress ]; then echo "A Mac took the job"; exit 0; fi
+              [ "$status" = completed ] && break
+            done
+            messages=$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '.[].message')
+            if [ "$runner" != 0 ] || ! grep -q "not acquired" <<< "$messages"; then
+              echo "The build ended for another reason; not repeating it"
+              exit 0
+            fi
+            echo "No Mac was free"
+          done
+          echo "::error::No Mac was free in 20 attempts"
+          exit 1
