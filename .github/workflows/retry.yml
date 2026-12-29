@@ -9,7 +9,7 @@ on:
       workflow:
         description: Build to start
         type: choice
-        options: [build-13.yml, build.yml]
+        options: [build-12.yml, build-13.yml, build.yml]
 
 permissions:
   actions: write
