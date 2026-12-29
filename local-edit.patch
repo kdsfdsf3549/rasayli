@@ -194,7 +194,7 @@ index 7feca917..26e3be9b 100644
              return _internal_deleteMessageFactCheck(account: self.account, messageId: messageId)
          }
 diff --git a/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift b/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift
-index 6ef950d4..1f7a367a 100644
+index 6ef950d4..1fe17ddc 100644
 --- a/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift
 +++ b/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift
 @@ -360,7 +360,7 @@ public class ChatMessageTextBubbleContentNode: ChatMessageBubbleContentNode {
@@ -229,7 +229,7 @@ index 6ef950d4..1f7a367a 100644
 +                if isLocallyEdited {
 +                    // Always shown with a local edit, so that it cannot pass for what the sender wrote.
 +                    let markedText = NSMutableAttributedString(attributedString: attributedText)
-+                    markedText.append(NSAttributedString(string: "\n\u{270E} معدّلة محليًا", font: Font.regular(floor(textFont.pointSize * 0.76)), textColor: messageTheme.secondaryTextColor))
++                    markedText.append(NSAttributedString(string: "\nمعدّلة محليًا", font: Font.regular(floor(textFont.pointSize * 0.7)), textColor: messageTheme.secondaryTextColor.withAlphaComponent(0.5)))
 +                    attributedText = markedText
 +                }
 +                
