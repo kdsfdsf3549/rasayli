@@ -1,0 +1,943 @@
+diff --git a/Telegram/BUILD b/Telegram/BUILD
+index 9ad13cf3..1893b680 100644
+--- a/Telegram/BUILD
++++ b/Telegram/BUILD
+@@ -629,7 +629,7 @@ plist_fragment(
+     template =
+     """
+     <key>CFBundleDisplayName</key>
+-    <string>Telegram</string>
++    <string>Rasayli</string>
+     """
+ )
+ 
+@@ -1568,7 +1568,7 @@ plist_fragment(
+     <key>CFBundleDevelopmentRegion</key>
+     <string>en</string>
+     <key>CFBundleDisplayName</key>
+-    <string>Telegram</string>
++    <string>Rasayli</string>
+     <key>CFBundleIdentifier</key>
+     <string>{telegram_bundle_id}</string>
+     <key>CFBundleName</key>
+diff --git a/Telegram/Telegram-iOS/Telegram.icon/Assets/Plane.svg b/Telegram/Telegram-iOS/Telegram.icon/Assets/Plane.svg
+index e475bcfd..32cc0187 100644
+--- a/Telegram/Telegram-iOS/Telegram.icon/Assets/Plane.svg
++++ b/Telegram/Telegram-iOS/Telegram.icon/Assets/Plane.svg
+@@ -2,6 +2,6 @@
+ <svg width="1024px" height="1024px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+     <title>Plane</title>
+     <g id="Plane" stroke="none" fill="none" fill-rule="nonzero">
+-        <path d="M287.315632,507.666819 C406.984718,455.528898 486.782853,421.15639 526.710034,404.549294 C640.710251,357.13266 664.39852,348.895883 679.838202,348.621 C683.234017,348.56408 690.826804,349.405665 695.745092,353.396516 C699.897998,356.766313 701.040629,361.31843 701.587414,364.513367 C702.1342,367.708304 702.815079,374.986453 702.273832,380.673387 C696.09612,445.583141 669.36526,603.101997 655.766116,675.802034 C650.011808,706.564145 638.681397,716.878524 627.712247,717.887922 C603.873746,720.081578 585.77187,702.133777 562.683116,686.998808 C526.553773,663.315568 506.142993,648.572678 471.073211,625.462211 C430.544009,598.754068 456.817404,584.074808 479.914878,560.08479 C485.959597,553.806488 590.992581,458.270869 593.025497,449.604291 C593.279747,448.520391 593.515704,444.480123 591.115452,442.346714 C588.715199,440.213304 585.172634,440.942847 582.61622,441.52306 C578.99258,442.345492 521.275488,480.49435 409.464943,555.969631 C393.082138,567.219329 378.243103,572.700559 364.947836,572.413323 C350.290871,572.096667 322.096751,564.126052 301.137321,557.312967 C275.429726,548.956441 254.997841,544.538286 256.777,530.34632 C257.703696,522.954266 267.883239,515.394432 287.315632,507.666819 Z" id="Path-3" fill="#FFFFFF"></path>
++        <path d="M512 292 C371 292 262 377 262 488 C262 551 297 606 352 642 C350 680 334 712 308 736 C364 734 412 714 446 680 C467 683 489 685 512 685 C653 685 762 599 762 488 C762 377 653 292 512 292 Z M590 383 L637 430 L468 599 L406 614 L421 552 Z" fill="#FFFFFF" fill-rule="evenodd"></path>
+     </g>
+ </svg>
+\ No newline at end of file
+diff --git a/Telegram/Telegram-iOS/Telegram.icon/icon.json b/Telegram/Telegram-iOS/Telegram.icon/icon.json
+index b1143f63..736dcdea 100644
+--- a/Telegram/Telegram-iOS/Telegram.icon/icon.json
++++ b/Telegram/Telegram-iOS/Telegram.icon/icon.json
+@@ -51,15 +51,15 @@
+             {
+               "value" : {
+                 "linear-gradient" : [
+-                  "display-p3:0.21569,0.68627,0.89020,1.00000",
+-                  "srgb:0.11373,0.57647,0.82353,1.00000"
++                  "srgb:0.24000,0.78000,0.60000,1.00000",
++                  "srgb:0.05000,0.47000,0.42000,1.00000"
+                 ]
+               }
+             },
+             {
+               "appearance" : "dark",
+               "value" : {
+-                "automatic-gradient" : "srgb:0.00000,0.47843,1.00000,1.00000"
++                "automatic-gradient" : "srgb:0.05000,0.60000,0.50000,1.00000"
+               }
+             }
+           ],
+diff --git a/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings
+index 174276a9..95d4c682 100644
+--- a/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings
++++ b/Telegram/Telegram-iOS/ar.lproj/InfoPlist.strings
+@@ -1,5 +1,5 @@
+ /* Localized versions of Info.plist keys */
+-"CFBundleDisplayName" = "تيليجرام";
++"CFBundleDisplayName" = "رسايلي";
+ "NSContactsUsageDescription" = "سيقوم تيليجرام برفع جهات الاتصال الخاصة بك باستمرار إلى خوادم التخزين السحابية ذات التشفير العالي لتتمكن من التواصل مع أصدقائك من خلال جميع أجهزتك.";
+ "NSLocationWhenInUseUsageDescription" = "عندما ترغب في مشاركة مكانك مع أصدقائك، تيليجرام يحتاج لصلاحيات لعرض الخريطة لهم.";
+ "NSLocationAlwaysAndWhenInUseUsageDescription" = "عندما تختار أن تشارك مكانك بشكل حي مع أصدقائك في المحادثة، يحتاج تيليجرام إلى الوصول لموقعك في الخلفية حتى بعد إغلاق تيليجرام خلال فترة المشاركة.";
+diff --git a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
+index b692e0af..1ee1aa02 100644
+--- a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
++++ b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
+@@ -1,5 +1,5 @@
+ /* Localized versions of Info.plist keys */
+-"CFBundleDisplayName" = "텔레그램";
++"CFBundleDisplayName" = "Rasayli";
+ "NSContactsUsageDescription" = "Telegram will continuously upload your contacts to its heavily encrypted cloud servers to let you connect with your friends across all your devices.";
+ "NSLocationWhenInUseUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다.";
+ "NSLocationAlwaysUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다. 애플워치에 위치 전송을 위해서도 필요합니다.";
+diff --git a/submodules/SettingsUI/Sources/AddonScripts.swift b/submodules/SettingsUI/Sources/AddonScripts.swift
+new file mode 100644
+index 00000000..203981c9
+--- /dev/null
++++ b/submodules/SettingsUI/Sources/AddonScripts.swift
+@@ -0,0 +1,183 @@
++import Foundation
++import JavaScriptCore
++import SwiftSignalKit
++
++/// A feature the user wrote in Settings ▸ Features. It is run on one message's text when the user picks it in that
++/// message's menu, and its result is shown in an alert: it cannot change the chat or send anything.
++public struct AddonScript: Codable, Equatable {
++    public var id: Int32
++    public var name: String
++    public var code: String
++    public var isEnabled: Bool
++    
++    public init(id: Int32, name: String, code: String, isEnabled: Bool) {
++        self.id = id
++        self.name = name
++        self.code = code
++        self.isEnabled = isEnabled
++    }
++}
++
++/// The script behind the local edit, which the user can change. It decides the texts of the feature and what is stored;
++/// the label under an edited message is not part of it (`ChatMessageTextBubbleContentNode` always adds it).
++public struct LocalEditScript: Codable, Equatable {
++    public var code: String
++    public var title: String
++    public var restoreTitle: String
++    public var hint: String
++    
++    public static let standard = LocalEditScript(code: """
++    // الأسماء اللي تطلع لك
++    var title = "تعديل محلي";
++    var restoreTitle = "رجّع النص الأصلي";
++    var hint = "يظهر عندك أنت بس.";
++    
++    // text: النص اللي كتبته
++    // original: نص الرسالة الأصلي
++    function edit(text, original) {
++      return text;
++    }
++    """, title: "تعديل محلي", restoreTitle: "رجّع النص الأصلي", hint: "يظهر عندك أنت بس.")
++}
++
++public enum AddonScriptResult: Equatable {
++    case text(String)
++    case failure(String)
++}
++
++enum AddonScriptCheckResult: Equatable {
++    /// The values of the script's text variables that were asked for and exist.
++    case valid([String: String])
++    case failure(String)
++}
++
++public enum AddonScripts {
++    private static let storageKey = "rasayli.scripts"
++    private static let localEditStorageKey = "rasayli.localEditScript"
++    
++    public static func all() -> [AddonScript] {
++        guard let data = UserDefaults.standard.data(forKey: storageKey), let scripts = try? JSONDecoder().decode([AddonScript].self, from: data) else {
++            return []
++        }
++        return scripts
++    }
++    
++    static func save(_ scripts: [AddonScript]) {
++        if let data = try? JSONEncoder().encode(scripts) {
++            UserDefaults.standard.set(data, forKey: storageKey)
++        }
++    }
++    
++    public static func localEdit() -> LocalEditScript {
++        guard let data = UserDefaults.standard.data(forKey: localEditStorageKey), let script = try? JSONDecoder().decode(LocalEditScript.self, from: data) else {
++            return .standard
++        }
++        return script
++    }
++    
++    /// A nil `script` brings the original one back.
++    static func saveLocalEdit(_ script: LocalEditScript?) {
++        if let script, let data = try? JSONEncoder().encode(script) {
++            UserDefaults.standard.set(data, forKey: localEditStorageKey)
++        } else {
++            UserDefaults.standard.removeObject(forKey: localEditStorageKey)
++        }
++    }
++    
++    /// Calls the script's `run(text)`.
++    public static func run(code: String, text: String) -> Signal<AddonScriptResult, NoError> {
++        return perform(timeoutResult: .failure(timeoutText), {
++            return call("run", code: code, arguments: [text])
++        })
++    }
++    
++    /// Calls the local edit script's `edit(text, original)`, whose result is the text to store.
++    public static func runLocalEdit(text: String, original: String) -> Signal<AddonScriptResult, NoError> {
++        let code = localEdit().code
++        return perform(timeoutResult: .failure(timeoutText), {
++            return call("edit", code: code, arguments: [text, original])
++        })
++    }
++    
++    /// Whether the script loads and has the function, checked before it is saved.
++    static func check(code: String, function: String, variables: [String]) -> Signal<AddonScriptCheckResult, NoError> {
++        return perform(timeoutResult: .failure(timeoutText), {
++            switch load(code: code, function: function) {
++            case let .failure(error):
++                return .failure(error)
++            case let .loaded(context, _):
++                var values: [String: String] = [:]
++                for variable in variables {
++                    if let value = context.evaluateScript("typeof \(variable) === 'string' ? \(variable) : null"), value.isString, let string = value.toString() {
++                        let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
++                        if !trimmed.isEmpty {
++                            values[variable] = trimmed
++                        }
++                    }
++                }
++                return .valid(values)
++            }
++        })
++    }
++    
++    private static let timeoutText = "السكربت طوّل وما خلص."
++    
++    private static func perform<T>(timeoutResult: T, _ f: @escaping () -> T) -> Signal<T, NoError> {
++        return Signal<T, NoError> { subscriber in
++            // A queue of its own, so that a script that never ends does not hold up anything else.
++            let queue = Queue(name: "AddonScript", qos: .userInitiated)
++            queue.async {
++                subscriber.putNext(f())
++                subscriber.putCompletion()
++            }
++            return EmptyDisposable
++        }
++        |> timeout(3.0, queue: Queue.mainQueue(), alternate: .single(timeoutResult))
++        |> deliverOnMainQueue
++    }
++    
++    private enum LoadResult {
++        case loaded(JSContext, JSValue)
++        case failure(String)
++    }
++    
++    /// JavaScriptCore alone gives a script no network, files or timers, and nothing of the app is added to it.
++    private static func load(code: String, function: String) -> LoadResult {
++        guard var context = JSContext() else {
++            return .failure("ما قدرت أشغّل السكربت.")
++        }
++        context.evaluateScript(code)
++        if let exception = context.exception {
++            // The phone's keyboard types curly quotes, which JavaScript does not read.
++            let straightened = code.replacingOccurrences(of: "[\u{201C}\u{201D}]", with: "\"", options: .regularExpression).replacingOccurrences(of: "[\u{2018}\u{2019}]", with: "'", options: .regularExpression)
++            guard straightened != code, let secondContext = JSContext() else {
++                return .failure(exception.toString() ?? "")
++            }
++            secondContext.evaluateScript(straightened)
++            if let exception = secondContext.exception {
++                return .failure(exception.toString() ?? "")
++            }
++            context = secondContext
++        }
++        guard let value = context.evaluateScript("typeof \(function) === 'function' ? \(function) : null"), !value.isNull else {
++            return .failure("السكربت لازم يكون فيه function \(function).")
++        }
++        return .loaded(context, value)
++    }
++    
++    private static func call(_ function: String, code: String, arguments: [String]) -> AddonScriptResult {
++        switch load(code: code, function: function) {
++        case let .failure(error):
++            return .failure(error)
++        case let .loaded(context, value):
++            let result = value.call(withArguments: arguments)
++            if let exception = context.exception {
++                return .failure(exception.toString() ?? "")
++            }
++            guard let result, !result.isUndefined, !result.isNull, let string = result.toString() else {
++                return .failure("السكربت ما رجّع نص. استخدم return.")
++            }
++            return .text(string)
++        }
++    }
++}
+diff --git a/submodules/SettingsUI/Sources/AddonsController.swift b/submodules/SettingsUI/Sources/AddonsController.swift
+new file mode 100644
+index 00000000..50ae1604
+--- /dev/null
++++ b/submodules/SettingsUI/Sources/AddonsController.swift
+@@ -0,0 +1,384 @@
++import Foundation
++import UIKit
++import Display
++import SwiftSignalKit
++import TelegramCore
++import TelegramPresentationData
++import ItemListUI
++import PresentationDataUtils
++import AccountContext
++
++private let exampleScript = "function run(text) {\n  return \"عدد الحروف: \" + text.length;\n}"
++
++private let scriptInfo = "مثال:\n\(exampleScript)\n\ntext هو نص الرسالة، واللي بعد return هو اللي يطلع لك."
++
++private final class AddonsControllerArguments {
++    let setLocalEditEnabled: (Bool) -> Void
++    let setScriptEnabled: (Int32, Bool) -> Void
++    let openLocalEdit: () -> Void
++    let openScript: (Int32) -> Void
++    let addScript: () -> Void
++    
++    init(setLocalEditEnabled: @escaping (Bool) -> Void, setScriptEnabled: @escaping (Int32, Bool) -> Void, openLocalEdit: @escaping () -> Void, openScript: @escaping (Int32) -> Void, addScript: @escaping () -> Void) {
++        self.setLocalEditEnabled = setLocalEditEnabled
++        self.setScriptEnabled = setScriptEnabled
++        self.openLocalEdit = openLocalEdit
++        self.openScript = openScript
++        self.addScript = addScript
++    }
++}
++
++private enum AddonsEntry: ItemListNodeEntry {
++    case localEdit(Bool)
++    case localEditInfo
++    case scriptsHeader
++    case script(Int32, AddonScript)
++    case addScript
++    case scriptsInfo
++    
++    var section: ItemListSectionId {
++        switch self {
++        case .localEdit, .localEditInfo:
++            return 0
++        case .scriptsHeader, .script, .addScript, .scriptsInfo:
++            return 1
++        }
++    }
++    
++    var stableId: Int32 {
++        switch self {
++        case .localEdit:
++            return 0
++        case .localEditInfo:
++            return 1
++        case .scriptsHeader:
++            return 2
++        case let .script(_, script):
++            return 1000 + script.id
++        case .addScript:
++            return 3
++        case .scriptsInfo:
++            return 4
++        }
++    }
++    
++    private var sortIndex: Int32 {
++        switch self {
++        case .localEdit:
++            return 0
++        case .localEditInfo:
++            return 1
++        case .scriptsHeader:
++            return 2
++        case let .script(index, _):
++            return 3 + index
++        case .addScript:
++            return Int32.max - 1
++        case .scriptsInfo:
++            return Int32.max
++        }
++    }
++    
++    static func <(lhs: AddonsEntry, rhs: AddonsEntry) -> Bool {
++        return lhs.sortIndex < rhs.sortIndex
++    }
++    
++    func item(presentationData: ItemListPresentationData, arguments: Any) -> ListViewItem {
++        let arguments = arguments as! AddonsControllerArguments
++        switch self {
++        case let .localEdit(value):
++            return ItemListSwitchItem(presentationData: presentationData, systemStyle: .glass, title: "التعديل المحلي", value: value, sectionId: self.section, style: .blocks, updated: { value in
++                arguments.setLocalEditEnabled(value)
++            }, action: {
++                arguments.openLocalEdit()
++            })
++        case .localEditInfo:
++            return ItemListTextItem(presentationData: presentationData, text: .plain("اضغط على الاسم عشان تعدّل السكربت حقه. إذا طفيته، ترجع الرسايل لنصها الأصلي ويختفي الخيار من القائمة. تعديلاتك تبقى محفوظة وترجع إذا شغّلته."), sectionId: self.section)
++        case .scriptsHeader:
++            return ItemListSectionHeaderItem(presentationData: presentationData, text: "ميزاتي", sectionId: self.section)
++        case let .script(_, script):
++            return ItemListSwitchItem(presentationData: presentationData, systemStyle: .glass, title: script.name, value: script.isEnabled, sectionId: self.section, style: .blocks, updated: { value in
++                arguments.setScriptEnabled(script.id, value)
++            }, action: {
++                arguments.openScript(script.id)
++            })
++        case .addScript:
++            return ItemListActionItem(presentationData: presentationData, systemStyle: .glass, title: "إضافة ميزة", kind: .generic, alignment: .natural, sectionId: self.section, style: .blocks, action: {
++                arguments.addScript()
++            })
++        case .scriptsInfo:
++            return ItemListTextItem(presentationData: presentationData, text: .plain("اضغط مطوّل على أي رسالة واختر الميزة، وتطلع لك النتيجة في نافذة. ميزاتك ما تغيّر المحادثة وما ترسل شي."), sectionId: self.section)
++        }
++    }
++}
++
++public func addonsController(context: AccountContext) -> ViewController {
++    let updated = ValuePromise<Int>(0, ignoreRepeated: false)
++    let reload: () -> Void = {
++        updated.set(0)
++    }
++    var pushControllerImpl: ((ViewController) -> Void)?
++    
++    let arguments = AddonsControllerArguments(setLocalEditEnabled: { value in
++        LocalEditSettings.isEnabled = value
++        reload()
++    }, setScriptEnabled: { id, value in
++        AddonScripts.save(AddonScripts.all().map { script in
++            var script = script
++            if script.id == id {
++                script.isEnabled = value
++            }
++            return script
++        })
++        reload()
++    }, openLocalEdit: {
++        pushControllerImpl?(addonScriptController(context: context, mode: .localEdit, completed: reload))
++    }, openScript: { id in
++        if let script = AddonScripts.all().first(where: { $0.id == id }) {
++            pushControllerImpl?(addonScriptController(context: context, mode: .script(script), completed: reload))
++        }
++    }, addScript: {
++        pushControllerImpl?(addonScriptController(context: context, mode: .newScript, completed: reload))
++    })
++    
++    let signal = combineLatest(context.sharedContext.presentationData, updated.get())
++    |> deliverOnMainQueue
++    |> map { presentationData, _ -> (ItemListControllerState, (ItemListNodeState, Any)) in
++        var entries: [AddonsEntry] = [.localEdit(LocalEditSettings.isEnabled), .localEditInfo, .scriptsHeader]
++        for (index, script) in AddonScripts.all().enumerated() {
++            entries.append(.script(Int32(index), script))
++        }
++        entries.append(.addScript)
++        entries.append(.scriptsInfo)
++        
++        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text("ميزات"), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back), animateChanges: false)
++        let listState = ItemListNodeState(presentationData: ItemListPresentationData(presentationData), entries: entries, style: .blocks, emptyStateItem: nil, animateChanges: true)
++        return (controllerState, (listState, arguments))
++    }
++    
++    let controller = ItemListController(context: context, state: signal)
++    pushControllerImpl = { [weak controller] c in
++        controller?.push(c)
++    }
++    return controller
++}
++
++private enum AddonScriptControllerMode: Equatable {
++    case localEdit
++    case script(AddonScript)
++    case newScript
++}
++
++private final class AddonScriptControllerArguments {
++    let updateName: (String) -> Void
++    let updateCode: (String) -> Void
++    let delete: () -> Void
++    
++    init(updateName: @escaping (String) -> Void, updateCode: @escaping (String) -> Void, delete: @escaping () -> Void) {
++        self.updateName = updateName
++        self.updateCode = updateCode
++        self.delete = delete
++    }
++}
++
++private struct AddonScriptControllerState: Equatable {
++    var name: String
++    var code: String
++}
++
++private enum AddonScriptEntry: ItemListNodeEntry {
++    case nameHeader
++    case name(String)
++    case codeHeader
++    case code(String)
++    case codeInfo(String)
++    case delete(String)
++    
++    var section: ItemListSectionId {
++        switch self {
++        case .nameHeader, .name:
++            return 0
++        case .codeHeader, .code, .codeInfo:
++            return 1
++        case .delete:
++            return 2
++        }
++    }
++    
++    var stableId: Int32 {
++        switch self {
++        case .nameHeader:
++            return 0
++        case .name:
++            return 1
++        case .codeHeader:
++            return 2
++        case .code:
++            return 3
++        case .codeInfo:
++            return 4
++        case .delete:
++            return 5
++        }
++    }
++    
++    static func <(lhs: AddonScriptEntry, rhs: AddonScriptEntry) -> Bool {
++        return lhs.stableId < rhs.stableId
++    }
++    
++    func item(presentationData: ItemListPresentationData, arguments: Any) -> ListViewItem {
++        let arguments = arguments as! AddonScriptControllerArguments
++        switch self {
++        case .nameHeader:
++            return ItemListSectionHeaderItem(presentationData: presentationData, text: "الاسم", sectionId: self.section)
++        case let .name(value):
++            return ItemListSingleLineInputItem(presentationData: presentationData, systemStyle: .glass, title: NSAttributedString(), text: value, placeholder: "اسم الميزة", maxLength: 40, sectionId: self.section, textUpdated: { value in
++                arguments.updateName(value)
++            }, action: {})
++        case .codeHeader:
++            return ItemListSectionHeaderItem(presentationData: presentationData, text: "الكود (JavaScript)", sectionId: self.section)
++        case let .code(value):
++            return ItemListMultilineInputItem(presentationData: presentationData, systemStyle: .glass, text: value, placeholder: "الصق السكربت هنا", maxLength: nil, sectionId: self.section, style: .blocks, capitalization: false, autocorrection: false, minimalHeight: 220.0, textUpdated: { value in
++                arguments.updateCode(value)
++            })
++        case let .codeInfo(text):
++            return ItemListTextItem(presentationData: presentationData, text: .plain(text), sectionId: self.section)
++        case let .delete(title):
++            return ItemListActionItem(presentationData: presentationData, systemStyle: .glass, title: title, kind: .destructive, alignment: .center, sectionId: self.section, style: .blocks, action: {
++                arguments.delete()
++            })
++        }
++    }
++}
++
++private func addonScriptController(context: AccountContext, mode: AddonScriptControllerMode, completed: @escaping () -> Void) -> ViewController {
++    let initialState: AddonScriptControllerState
++    let controllerTitle: String
++    let info: String
++    let deleteTitle: String?
++    switch mode {
++    case .localEdit:
++        initialState = AddonScriptControllerState(name: "", code: AddonScripts.localEdit().code)
++        controllerTitle = "التعديل المحلي"
++        info = "غيّر الأسماء اللي فوق، أو عدّل edit عشان تغيّر النص قبل ما ينحفظ.\n\nعلامة «معدّلة محليًا» ثابتة وما تتغيّر من السكربت."
++        deleteTitle = "رجّع السكربت الأصلي"
++    case let .script(script):
++        initialState = AddonScriptControllerState(name: script.name, code: script.code)
++        controllerTitle = "تعديل الميزة"
++        info = scriptInfo
++        deleteTitle = "حذف الميزة"
++    case .newScript:
++        initialState = AddonScriptControllerState(name: "", code: "")
++        controllerTitle = "ميزة جديدة"
++        info = scriptInfo
++        deleteTitle = nil
++    }
++    
++    let statePromise = ValuePromise(initialState, ignoreRepeated: true)
++    let stateValue = Atomic(value: initialState)
++    let updateState: ((AddonScriptControllerState) -> AddonScriptControllerState) -> Void = { f in
++        statePromise.set(stateValue.modify { f($0) })
++    }
++    var dismissImpl: (() -> Void)?
++    var presentControllerImpl: ((ViewController) -> Void)?
++    
++    let arguments = AddonScriptControllerArguments(updateName: { value in
++        updateState { state in
++            var state = state
++            state.name = value
++            return state
++        }
++    }, updateCode: { value in
++        updateState { state in
++            var state = state
++            state.code = value
++            return state
++        }
++    }, delete: {
++        switch mode {
++        case .localEdit:
++            AddonScripts.saveLocalEdit(nil)
++        case let .script(script):
++            AddonScripts.save(AddonScripts.all().filter { $0.id != script.id })
++        case .newScript:
++            break
++        }
++        completed()
++        dismissImpl?()
++    })
++    
++    let save: () -> Void = {
++        let state = stateValue.with { $0 }
++        let function: String
++        let variables: [String]
++        if case .localEdit = mode {
++            function = "edit"
++            variables = ["title", "restoreTitle", "hint"]
++        } else {
++            function = "run"
++            variables = []
++        }
++        let _ = AddonScripts.check(code: state.code, function: function, variables: variables).startStandalone(next: { result in
++            switch result {
++            case let .failure(error):
++                presentControllerImpl?(textAlertController(context: context, title: "فيه خطأ في السكربت", text: error, actions: [TextAlertAction(type: .defaultAction, title: "تمام", action: {})]))
++            case let .valid(values):
++                let name = state.name.trimmingCharacters(in: .whitespacesAndNewlines)
++                var scripts = AddonScripts.all()
++                switch mode {
++                case .localEdit:
++                    let standard = LocalEditScript.standard
++                    AddonScripts.saveLocalEdit(LocalEditScript(code: state.code, title: values["title"] ?? standard.title, restoreTitle: values["restoreTitle"] ?? standard.restoreTitle, hint: values["hint"] ?? standard.hint))
++                case let .script(script):
++                    if let index = scripts.firstIndex(where: { $0.id == script.id }) {
++                        scripts[index].name = name
++                        scripts[index].code = state.code
++                        AddonScripts.save(scripts)
++                    }
++                case .newScript:
++                    let id = (scripts.map { $0.id }.max() ?? 0) + 1
++                    scripts.append(AddonScript(id: id, name: name, code: state.code, isEnabled: true))
++                    AddonScripts.save(scripts)
++                }
++                completed()
++                dismissImpl?()
++            }
++        })
++    }
++    
++    let signal = combineLatest(context.sharedContext.presentationData, statePromise.get())
++    |> deliverOnMainQueue
++    |> map { presentationData, state -> (ItemListControllerState, (ItemListNodeState, Any)) in
++        var entries: [AddonScriptEntry] = []
++        var canSave = !state.code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
++        if mode != .localEdit {
++            entries.append(.nameHeader)
++            entries.append(.name(state.name))
++            if state.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
++                canSave = false
++            }
++        }
++        entries.append(.codeHeader)
++        entries.append(.code(state.code))
++        entries.append(.codeInfo(info))
++        if let deleteTitle {
++            entries.append(.delete(deleteTitle))
++        }
++        let saveButton = ItemListNavigationButton(content: .text(presentationData.strings.Common_Save), style: .bold, enabled: canSave, action: {
++            save()
++        })
++        
++        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text(controllerTitle), leftNavigationButton: nil, rightNavigationButton: saveButton, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back), animateChanges: false)
++        let listState = ItemListNodeState(presentationData: ItemListPresentationData(presentationData), entries: entries, style: .blocks, emptyStateItem: nil, animateChanges: false)
++        return (controllerState, (listState, arguments))
++    }
++    
++    let controller = ItemListController(context: context, state: signal)
++    dismissImpl = { [weak controller] in
++        controller?.dismiss()
++    }
++    presentControllerImpl = { [weak controller] c in
++        controller?.present(c, in: .window(.root))
++    }
++    return controller
++}
+diff --git a/submodules/TelegramCore/Sources/Account/AccountManager.swift b/submodules/TelegramCore/Sources/Account/AccountManager.swift
+index 3f2b4794..119fbc4b 100644
+--- a/submodules/TelegramCore/Sources/Account/AccountManager.swift
++++ b/submodules/TelegramCore/Sources/Account/AccountManager.swift
+@@ -235,6 +235,7 @@ private var declaredEncodables: Void = {
+     declareEncodable(TelegramApplicationIcons.self, f: { TelegramApplicationIcons(decoder: $0) })
+     declareEncodable(OutgoingQuickReplyMessageAttribute.self, f: { OutgoingQuickReplyMessageAttribute(decoder: $0) })
+     declareEncodable(EffectMessageAttribute.self, f: { EffectMessageAttribute(decoder: $0) })
++    declareEncodable(LocalEditMessageAttribute.self, f: { LocalEditMessageAttribute(decoder: $0) })
+     declareEncodable(FactCheckMessageAttribute.self, f: { FactCheckMessageAttribute(decoder: $0) })
+     declareEncodable(TelegramMediaPaidContent.self, f: { TelegramMediaPaidContent(decoder: $0) })
+     declareEncodable(ReportDeliveryMessageAttribute.self, f: { ReportDeliveryMessageAttribute(decoder: $0) })
+diff --git a/submodules/TelegramCore/Sources/SyncCore/LocalEditMessageAttribute.swift b/submodules/TelegramCore/Sources/SyncCore/LocalEditMessageAttribute.swift
+new file mode 100644
+index 00000000..f21ef448
+--- /dev/null
++++ b/submodules/TelegramCore/Sources/SyncCore/LocalEditMessageAttribute.swift
+@@ -0,0 +1,59 @@
++import Foundation
++import Postbox
++
++/// A text shown in place of the message's own on this device only. It is never sent to the server, and the message
++/// keeps its real text. An empty `text` is a removed edit: the attribute has to stay stored, since
++/// `SeedConfiguration.mergeMessageAttributes` would otherwise bring the previous one back.
++public class LocalEditMessageAttribute: MessageAttribute, Equatable {
++    public let text: String
++    /// The message's text when it was edited. The edit is shown only while the message still has it.
++    public let originalText: String
++    
++    public init(text: String, originalText: String) {
++        self.text = text
++        self.originalText = originalText
++    }
++    
++    required public init(decoder: PostboxDecoder) {
++        self.text = decoder.decodeStringForKey("t", orElse: "")
++        self.originalText = decoder.decodeStringForKey("o", orElse: "")
++    }
++    
++    public func encode(_ encoder: PostboxEncoder) {
++        encoder.encodeString(self.text, forKey: "t")
++        encoder.encodeString(self.originalText, forKey: "o")
++    }
++    
++    public static func ==(lhs: LocalEditMessageAttribute, rhs: LocalEditMessageAttribute) -> Bool {
++        return lhs.text == rhs.text && lhs.originalText == rhs.originalText
++    }
++}
++
++/// Settings ▸ Add-ons. While it is off, messages show their real text; the stored edits are kept.
++public enum LocalEditSettings {
++    private static let storageKey = "rasayli.localEdit"
++    
++    public static var isEnabled: Bool {
++        get {
++            return UserDefaults.standard.object(forKey: storageKey) as? Bool ?? true
++        }
++        set {
++            UserDefaults.standard.set(newValue, forKey: storageKey)
++        }
++    }
++}
++
++public extension Message {
++    /// The text this device shows instead of the message's own, if the message was edited locally.
++    var localEditText: String? {
++        for attribute in self.attributes {
++            if let attribute = attribute as? LocalEditMessageAttribute {
++                if LocalEditSettings.isEnabled && !attribute.text.isEmpty && attribute.originalText == self.text {
++                    return attribute.text
++                }
++                return nil
++            }
++        }
++        return nil
++    }
++}
+diff --git a/submodules/TelegramCore/Sources/SyncCore/SyncCore_StandaloneAccountTransaction.swift b/submodules/TelegramCore/Sources/SyncCore/SyncCore_StandaloneAccountTransaction.swift
+index 5610fbbd..486483d4 100644
+--- a/submodules/TelegramCore/Sources/SyncCore/SyncCore_StandaloneAccountTransaction.swift
++++ b/submodules/TelegramCore/Sources/SyncCore/SyncCore_StandaloneAccountTransaction.swift
+@@ -176,6 +176,9 @@ public let telegramPostboxSeedConfiguration: SeedConfiguration = {
+                     }
+                 }
+             }
++            if let previousLocalEdit = previous.first(where: { $0 is LocalEditMessageAttribute }), !updated.contains(where: { $0 is LocalEditMessageAttribute }) {
++                updated.append(previousLocalEdit)
++            }
+         },
+         decodeMessageThreadInfo: { entry in
+             guard let data = entry.get(MessageHistoryThreadData.self) else {
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/LocalEditMessage.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/LocalEditMessage.swift
+new file mode 100644
+index 00000000..9291eb2c
+--- /dev/null
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/LocalEditMessage.swift
+@@ -0,0 +1,16 @@
++import Foundation
++import Postbox
++import SwiftSignalKit
++
++/// Sets (or, with a nil `text`, removes) the message's local edit. Nothing is sent to the server.
++func _internal_setLocalMessageEdit(account: Account, messageId: MessageId, text: String?) -> Signal<Never, NoError> {
++    return account.postbox.transaction { transaction -> Void in
++        transaction.updateMessage(messageId, update: { currentMessage in
++            let storeForwardInfo = currentMessage.forwardInfo.flatMap(StoreMessageForwardInfo.init)
++            var attributes = currentMessage.attributes.filter { !($0 is LocalEditMessageAttribute) }
++            attributes.append(LocalEditMessageAttribute(text: text ?? "", originalText: currentMessage.text))
++            return .update(StoreMessage(id: currentMessage.id, customStableId: nil, globallyUniqueId: currentMessage.globallyUniqueId, groupingKey: currentMessage.groupingKey, threadId: currentMessage.threadId, timestamp: currentMessage.timestamp, flags: StoreMessageFlags(currentMessage.flags), tags: currentMessage.tags, globalTags: currentMessage.globalTags, localTags: currentMessage.localTags, forwardInfo: storeForwardInfo, authorId: currentMessage.author?.id, text: currentMessage.text, attributes: attributes, media: currentMessage.media))
++        })
++    }
++    |> ignoreValues
++}
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift
+index 2ff38f33..95028607 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/TelegramEngineMessages.swift
+@@ -951,6 +951,11 @@ public extension TelegramEngine {
+             return _internal_editMessageFactCheck(account: self.account, messageId: messageId, text: text, entities: entities)
+         }
+         
++        /// Shows `text` instead of the message's own on this device only; nil restores the message's text.
++        public func setLocalMessageEdit(messageId: EngineMessage.Id, text: String?) -> Signal<Never, NoError> {
++            return _internal_setLocalMessageEdit(account: self.account, messageId: messageId, text: text)
++        }
++        
+         public func deleteMessageFactCheck(messageId: EngineMessage.Id) -> Signal<Never, NoError> {
+             return _internal_deleteMessageFactCheck(account: self.account, messageId: messageId)
+         }
+diff --git a/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift b/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift
+index 3075668c..0b3817ed 100644
+--- a/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift
++++ b/submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/Sources/ChatMessageTextBubbleContentNode.swift
+@@ -445,6 +445,15 @@ public class ChatMessageTextBubbleContentNode: ChatMessageBubbleContentNode {
+                 }
+                 
+                 
++                var isLocallyEdited = false
++                if invoice == nil && story == nil && item.attributes.updatingMedia == nil, let localEditText = item.message.localEditText {
++                    rawText = localEditText
++                    messageEntities = nil
++                    isTranslating = false
++                    isSummaryApplied = false
++                    isLocallyEdited = true
++                }
++                
+                 if incoming && item.associatedData.isSuspiciousPeer, let entities = messageEntities {
+                     messageEntities = entities.filter { entity in
+                         switch entity.type {
+@@ -612,6 +621,13 @@ public class ChatMessageTextBubbleContentNode: ChatMessageBubbleContentNode {
+                     attributedText = NSAttributedString(string: " ", font: textFont, textColor: messageTheme.primaryTextColor)
+                 }
+                 
++                if isLocallyEdited {
++                    // Always shown with a local edit, so that it cannot pass for what the sender wrote.
++                    let markedText = NSMutableAttributedString(attributedString: attributedText)
++                    markedText.append(NSAttributedString(string: "\nمعدّلة محليًا", font: Font.regular(floor(textFont.pointSize * 0.7)), textColor: messageTheme.secondaryTextColor.withAlphaComponent(0.5)))
++                    attributedText = markedText
++                }
++                
+                 if let entities = entities {
+                     let updatedString = NSMutableAttributedString(attributedString: attributedText)
+                     
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift
+index fd01930f..d632bfc4 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreen.swift
+@@ -167,6 +167,7 @@ enum PeerInfoSettingsSection {
+     case dataAndStorage
+     case appearance
+     case language
++    case addons
+     case stickers
+     case premium
+     case premiumGift
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift
+index 806e652a..4be2c782 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoScreenSettingsActions.swift
+@@ -145,6 +145,8 @@ extension PeerInfoScreenNode {
+             push(themeSettingsController(context: self.context))
+         case .language:
+             push(LocalizationListController(context: self.context))
++        case .addons:
++            push(addonsController(context: self.context))
+         case .premium:
+             let controller = self.context.sharedContext.makePremiumIntroController(context: self.context, source: .settings, forceDark: false, dismissed: nil)
+             self.controller?.push(controller)
+diff --git a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift
+index c5f58f4b..89bbbc54 100644
+--- a/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift
++++ b/submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift
+@@ -248,6 +248,9 @@ func settingsItems(data: PeerInfoScreenData?, context: AccountContext, presentat
+     items[.advanced]!.append(PeerInfoScreenDisclosureItem(id: 4, label: .text(languageName.isEmpty ? presentationData.strings.Localization_LanguageName : languageName), text: presentationData.strings.Settings_AppLanguage, icon: PresentationResourcesSettings.language, action: {
+         interaction.openSettings(.language)
+     }))
++    items[.advanced]!.append(PeerInfoScreenDisclosureItem(id: 90, text: "ميزات", icon: PresentationResourcesSettings.stickers, action: {
++        interaction.openSettings(.addons)
++    }))
+     
+     let premiumConfiguration = PremiumConfiguration.with(appConfiguration: context.currentAppConfiguration.with { $0 })
+     let isPremiumDisabled = premiumConfiguration.isPremiumDisabled
+diff --git a/submodules/TelegramUI/Sources/ChatInterfaceStateContextMenus.swift b/submodules/TelegramUI/Sources/ChatInterfaceStateContextMenus.swift
+index 07cef5bb..af3077e3 100644
+--- a/submodules/TelegramUI/Sources/ChatInterfaceStateContextMenus.swift
++++ b/submodules/TelegramUI/Sources/ChatInterfaceStateContextMenus.swift
+@@ -14,6 +14,7 @@ import LegacyUI
+ import AppBundle
+ import SaveToCameraRoll
+ import PresentationDataUtils
++import PromptUI
+ import TelegramPresentationData
+ import TelegramStringFormatting
+ import UndoUI
+@@ -1625,6 +1626,69 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
+             })))
+         }
+         
++        // An emoji-only message is drawn without a text bubble, so it would not show a local edit.
++        if LocalEditSettings.isEnabled, let editedMessage = messages.first(where: { !$0.text.isEmpty && !$0.text.containsOnlyEmoji }), !editedMessage.attributes.contains(where: { $0 is RichTextMessageAttribute }) {
++            let editedMessageId = editedMessage.id
++            let currentLocalEdit = editedMessage.localEditText
++            let originalText = editedMessage.text
++            let currentText = currentLocalEdit ?? originalText
++            let localEditScript = AddonScripts.localEdit()
++            actions.append(.action(ContextMenuActionItem(text: localEditScript.title, icon: { theme in
++                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Edit"), color: theme.actionSheet.primaryTextColor)
++            }, action: { c, _ in
++                c?.dismiss(completion: {
++                    controllerInteraction.presentController(promptController(context: context, text: localEditScript.title, titleFont: .bold, subtitle: "\(localEditScript.hint)\nمعه علامة «معدّلة محليًا».", value: currentText, characterLimit: 4096, apply: { value in
++                        guard let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, value != currentText else {
++                            return
++                        }
++                        let _ = AddonScripts.runLocalEdit(text: value, original: originalText).startStandalone(next: { result in
++                            switch result {
++                            case let .text(text):
++                                // No runs of blank lines, which would push the label away from the text.
++                                let text = String(text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "(\\s*\\n){3,}", with: "\n\n", options: .regularExpression).prefix(4096))
++                                if !text.isEmpty {
++                                    let _ = context.engine.messages.setLocalMessageEdit(messageId: editedMessageId, text: text).startStandalone()
++                                }
++                            case let .failure(error):
++                                controllerInteraction.presentController(textAlertController(context: context, title: localEditScript.title, text: error, actions: [TextAlertAction(type: .defaultAction, title: chatPresentationInterfaceState.strings.Common_OK, action: {})]), nil)
++                            }
++                        })
++                    }), nil)
++                })
++            })))
++            if currentLocalEdit != nil {
++                actions.append(.action(ContextMenuActionItem(text: localEditScript.restoreTitle, icon: { theme in
++                    return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Edit"), color: theme.actionSheet.primaryTextColor)
++                }, action: { _, f in
++                    let _ = context.engine.messages.setLocalMessageEdit(messageId: editedMessageId, text: nil).startStandalone()
++                    f(.default)
++                })))
++            }
++        }
++        
++        if let scriptText = messages.first(where: { !$0.text.isEmpty })?.text {
++            for script in AddonScripts.all() where script.isEnabled {
++                actions.append(.action(ContextMenuActionItem(text: script.name, icon: { theme in
++                    return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
++                }, action: { c, _ in
++                    c?.dismiss(completion: {
++                        let _ = AddonScripts.run(code: script.code, text: scriptText).startStandalone(next: { result in
++                            let okAction = TextAlertAction(type: .defaultAction, title: chatPresentationInterfaceState.strings.Common_OK, action: {})
++                            switch result {
++                            case let .text(value):
++                                let copyAction = TextAlertAction(type: .genericAction, title: "نسخ", action: {
++                                    UIPasteboard.general.string = value
++                                })
++                                controllerInteraction.presentController(textAlertController(context: context, title: script.name, text: value, actions: [copyAction, okAction]), nil)
++                            case let .failure(error):
++                                controllerInteraction.presentController(textAlertController(context: context, title: script.name, text: error, actions: [okAction]), nil)
++                            }
++                        })
++                    })
++                })))
++            }
++        }
++        
+         if let message = messages.first, message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? TelegramChannel, channel.isMonoForum {
+             var canSuggestPost = true
+             for media in message.media {
